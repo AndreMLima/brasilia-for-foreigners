@@ -34,7 +34,7 @@ export default function Metro() {
 
         <div className='w-[80%] h-full relative pb-6 text-center'>
           <h3 className='text-xl '>Riding the subway in Brasília is one of the most practical, fast, and budget-friendly ways to connect central Plano Piloto with several administrative regions of the Federal District while avoiding peak-hour traffic. Operated by the Companhia do Metropolitano do Distrito Federal (Metrô-DF), the system has 27 stations split between the Green Line (connecting Estação Central to Terminal Ceilândia) and the Orange Line (connecting Estação Central to Terminal Samambaia).</h3>
-          <h2 className='my-8 text-shadow-md text-shadow-black text-center'>What You Need to Know Before Boarding</h2>
+          <h2 className='my-8 text-shadow-md text-shadow-black text-center text-2xl'>What You Need to Know Before Boarding</h2>
 
           <div className='w-[full] h-[100%] pb-4 flex flex-wrap justify-center items-center'>
             <p className='p-3 w-[50%] max-sm:w-[80%] h-[full] border-2 border-white rounded m-4'><span className='font-bold text-lg text-shadow-md text-shadow-black'>Operating hours:</span> Monday through Saturday, trains run from 5:30 AM to 11:30 PM. On Sundays, service runs from 7:00 AM to 9:30 PM, and on public holidays, from 7:00 AM to 7:00 PM (it is always a good idea to check official channels for seasonal schedule updates).</p>
