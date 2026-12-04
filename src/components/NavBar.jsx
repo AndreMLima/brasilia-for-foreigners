@@ -53,7 +53,7 @@ const NavBar = () => {
   );
 
   return (
-    <div className="z-50 sticky top-0 h-[7%] block bg-[#222830] py-3 md:py-2 px-2">
+    <div className="z-500 sticky top-0 h-[7%] block bg-[#222830] py-3 md:py-2 px-2">
       <div className="hidden md:flex w-full">{links}</div>
       <AnimatePresence>
         {showLinks && (
