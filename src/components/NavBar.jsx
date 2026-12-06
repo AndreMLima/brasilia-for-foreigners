@@ -26,12 +26,6 @@ const NavBar = () => {
         History
       </Link>
       <Link
-        to="/admregions"
-        className="ml-[1vw] hover:bg-[#66798F] transition-colors duration-600 px-1 py-1 rounded"
-      >
-        Administrative Regions
-      </Link>
-      <Link
         to="/toursites"
         className="ml-[1vw] hover:bg-[#66798F] transition-colors duration-600 px-1 py-1 rounded"
       >

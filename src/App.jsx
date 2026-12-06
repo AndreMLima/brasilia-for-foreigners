@@ -5,7 +5,6 @@ import NavBar from './components/NavBar';
 import BottomBar from './components/BottomBar';
 import Home from './components/Home';
 import History from './components/History';
-import AdmRegions from './components/AdmRegions';
 import TourSites from './components/TourSites';
 import Metro from './components/Metro';
 import Music from './components/Music';
@@ -23,7 +22,6 @@ const App = () => {
           <Routes location={location} key={location.pathname}>
             <Route path="/" element={<PageTransition><Home /></PageTransition>} />
             <Route path="/history" element={<PageTransition><History /></PageTransition>} />
-            <Route path="/admregions" element={<PageTransition><AdmRegions /></PageTransition>} />
             <Route path="/toursites" element={<PageTransition><TourSites /></PageTransition>} />
             <Route path="/metro" element={<PageTransition><Metro /></PageTransition>} />
             <Route path="/localsmusic" element={<PageTransition><Music /></PageTransition>} />
