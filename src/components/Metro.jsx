@@ -33,7 +33,7 @@ export default function Metro() {
 
 
         <div className='w-[80%] h-full relative pb-6 text-center'>
-          <h3 className='text-xl '>Riding the subway in Brasília is one of the most practical, fast, and budget-friendly ways to connect central Plano Piloto with several administrative regions of the Federal District while avoiding peak-hour traffic. Operated by the Companhia do Metropolitano do Distrito Federal (Metrô-DF), the system has 27 stations split between the Green Line (connecting Estação Central to Terminal Ceilândia) and the Orange Line (connecting Estação Central to Terminal Samambaia).</h3>
+          <p className='text-xl '>Riding the subway in Brasília is one of the most practical, fast, and budget-friendly ways to connect central Plano Piloto with several administrative regions of the Federal District while avoiding peak-hour traffic. Operated by the Companhia do Metropolitano do Distrito Federal (Metrô-DF), the system has 27 stations split between the Green Line (connecting Estação Central to Terminal Ceilândia) and the Orange Line (connecting Estação Central to Terminal Samambaia).</p>
           <h2 className='my-8 text-shadow-md text-shadow-black text-center text-2xl'>What You Need to Know Before Boarding</h2>
 
           <div className='w-[full] h-[100%] pb-4 flex flex-wrap justify-center items-center'>

@@ -46,9 +46,9 @@ const Home = () => {
 
       {/* Content */}
       <div className="h-full flex flex-col items-center justify-center bg-[#19314D]">
-        <h1 className="text-4xl font-bold text-white pt-10 text-shadow-md text-shadow-black">
+        <h2 className="text-4xl font-bold text-white pt-10 text-shadow-md text-shadow-black">
           The city in numbers
-        </h1>
+        </h2>
 
         {/* The City in Numbers */}
         <div className="flex flex-wrap mt-10 mb-4 pl-2 items-center justify-center pb-20">
@@ -62,9 +62,9 @@ const Home = () => {
             className="flex flex-col items-center justify-center p-2 h-[300px] w-[200px] border-2 border-white rounded mr-4 mt-4 cursor-pointer duration-300 shadow-md shadow-black text-gray-200"
           >
             <MdConstruction className="text-5xl" />
-            <h1 className="text-center font-bold text-3xl pb-2 font-[Akzidenz Grotesk]">
+            <h2 className="text-center font-bold text-3xl pb-2 font-[Akzidenz Grotesk]">
               1,000 Days
-            </h1>
+            </h2>
             <p className="text-center font-[Akzidenz Grotesk]">
               It took around 1000 days to build the city from scrap during the
               Kubitschek government.
@@ -81,9 +81,9 @@ const Home = () => {
             className="flex flex-col items-center justify-center p-2 h-[300px] w-[200px] border-2 border-white rounded mr-4 mt-4 cursor-pointer duration-300 shadow-md shadow-black text-gray-200"
           >
             <GiInauguration className="text-5xl" />
-            <h1 className="text-center font-bold text-3xl pb-2 font-[Akzidenz Grotesk]">
+            <h2 className="text-center font-bold text-3xl pb-2 font-[Akzidenz Grotesk]">
               1960
-            </h1>
+            </h2>
             <p className="text-center font-[Akzidenz Grotesk]">
               Brasília was inaugurated on 21st May 1960, making it one of the
               younger capitals in the world.
@@ -100,9 +100,9 @@ const Home = () => {
             className="flex flex-col items-center justify-center p-2 h-[300px] w-[200px] border-2 border-white rounded mr-4 mt-4 cursor-pointer duration-300 shadow-md shadow-black text-gray-200"
           >
             <BiWorld className="text-5xl" />
-            <h1 className="text-center font-bold text-3xl pb-2 font-[Akzidenz Grotesk]">
+            <h2 className="text-center font-bold text-3xl pb-2 font-[Akzidenz Grotesk]">
               1987
-            </h1>
+            </h2>
             <p className="text-center font-[Akzidenz Grotesk]">
               That's the year it became a UNESCO World Heritage Site.
             </p>
@@ -118,9 +118,9 @@ const Home = () => {
             className="flex flex-col items-center justify-center p-2 h-[300px] w-[200px] border-2 border-white rounded mr-4 mt-4 cursor-pointer duration-300 shadow-md shadow-black text-gray-200"
           >
             <FaPeopleGroup className="text-5xl" />
-            <h1 className="text-center font-bold text-3xl pb-2 font-[Akzidenz Grotesk]">
+            <h2 className="text-center font-bold text-3xl pb-2 font-[Akzidenz Grotesk]">
               3 million inhabitants
-            </h1>
+            </h2>
             <p className="text-center font-[Akzidenz Grotesk]">
               Just recently the city reached 3 million inhabitants.
             </p>
@@ -130,9 +130,9 @@ const Home = () => {
         {/* Get to know the map */}
 
         <div className="h-full w-full flex flex-col items-center bg-white">
-          <h1 className="text-4xl font-bold text-[#19314D] pt-4 pb-6 text-shadow-sm text-shadow-gray-500">
+          <h2 className="text-4xl font-bold text-[#19314D] pt-4 pb-6 text-shadow-sm text-shadow-gray-500">
             Get to know the map
-          </h1>
+          </h2>
 
           <div className="flex flex-wrap items-center justify-center pb-10">
             <img src={map} alt="" />
@@ -158,9 +158,9 @@ const Home = () => {
 
         {/* Survival Guide */}
         <div className="h-[100vh] w-full flex flex-col items-center bg-[#19314D]">
-          <h1 className="text-4xl font-bold text-white pt-10 text-shadow-md text-shadow-black pb-8">
+          <h2 className="text-4xl font-bold text-white pt-10 text-shadow-md text-shadow-black pb-8">
             Survival Guide
-          </h1>
+          </h2>
 
           <div className="h-full w-[90%] flex items-stretch justify-center rounded-xl overflow-hidden pb-20">
             {/* First Topic */}

@@ -1,11 +1,21 @@
+// Map
 import { MapContainer, TileLayer, Marker, Popup } from 'react-leaflet';
 import 'leaflet/dist/leaflet.css';
 import L from 'leaflet';
 import markerIcon from 'leaflet/dist/images/marker-icon.png';
 import markerShadow from 'leaflet/dist/images/marker-shadow.png';
 import { tourSitesData } from './data/tourSitesData';
+
+// Motion
 import { motion, AnimatePresence } from 'motion/react';
+
+// React
 import { useState } from 'react';
+
+// Icons
+import { SlLocationPin } from "react-icons/sl";
+import { FaExternalLinkAlt } from "react-icons/fa";
+
 
 const DefaultIcon = L.icon({
   iconUrl: markerIcon,
@@ -33,17 +43,21 @@ export default function TourSites() {
         Here's the greatest touristic sites in Brasília
       </motion.h1>
 
-      <div id='allCards' className='w-[80%] min-h-[500px] text-center rounded-lg'>
+      <div id='allCards' className='w-[50%] min-h-[500px] text-center rounded-lg'>
         {categories.map((category) => (
           <div key={category}>
+
+            {/* Categories */}
             <div
               id='showOn'
-              className='bg-blue-400 w-full h-[100px] rounded-lg cursor-pointer flex justify-center items-center text-center mb-1'
+              className='relative bg-blue-400 w-full h-[150px] rounded-lg cursor-pointer flex justify-center items-center text-center mb-1 overflow-hidden'
               onClick={() => reveal(category)}
             >
-              <h1>{category}</h1>
+            <div id='opacity' className="absolute inset-0 bg-black/80 z-1" />
+            <h2 className='z-2 text-2xl'>{category}</h2>
             </div>
 
+            {/* Show touristic sites */}
             <AnimatePresence>
               {showPlaces === category && (
                 <motion.div
@@ -52,8 +66,10 @@ export default function TourSites() {
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: -15 }}
                   transition={{ duration: 0.35, ease: 'easeOut' }}
-                  className="bg-gray-400 text-black w-full min-h-[100px] p-2 rounded-lg mb-3 flex flex-wrap gap-2 justify-between"
+                  className="bg-gray-400/20 text-black w-full min-h-[100px] p-2 rounded-lg mb-3 flex flex-wrap gap-2 justify-between"
                 >
+
+                  {/* Subcategories - de facto sites */}
                   {tourSitesData
                     .filter((item) => item.category === category)
                     .map((item) => (
@@ -63,12 +79,16 @@ export default function TourSites() {
 
                         key={item.id}
                         id={item.id}
-                        className="relative overflow-hidden h-72 w-[48%] rounded-lg cursor-pointer bg-cover bg-center p-2 text-center justify-center items-center flex flex-col"
+                        className="relative overflow-hidden h-72 w-[48%] max-sm:h-72 max-sm:w-full rounded-lg bg-cover bg-center p-2 text-center justify-center items-center flex flex-col"
                         style={{ backgroundImage: `url(${item.image})` }}
                       >
                         <div className="absolute inset-0 bg-black/70" />
                         <h3 className="relative z-10 text-white font-bold pb-2">{item.nameEn}</h3>
                         <p className="text-sm z-10 text-white">{item.miniDescriptionEn}</p>
+                        <div className='w-[100%] justify-center items-end text-white z-2 flex flex-row'>
+                          <a href={item.googleMapsUrl} target="_blank" className='cursor-pointer p-2 border rounded-full border-slate-200/50 bg-slate-100/50 hover:bg-[#465362] hover:border-slate-200 hover:w-[48px] hover:h-[48px] transition-all duration-300 w-[45px] h-[45px] mr-4 mt-7 justify-center items-center flex'><SlLocationPin /></a>
+                          <a href={item.website} target="_blank" className='cursor-pointer p-2 border rounded-full border-slate-200/50 bg-slate-100/50 hover:bg-[#465362] hover:border-slate-200 hover:w-[48px] hover:h-[48px] transition-all duration-300 w-[45px] h-[45px] mr-4 mt-7 justify-center items-center flex'><FaExternalLinkAlt/></a>
+                        </div>
                       </motion.div>
                     ))}
                 </motion.div>
@@ -76,6 +96,8 @@ export default function TourSites() {
             </AnimatePresence>
           </div>
         ))}
+
+        <h2 className='text-3xl font-bold font-[Akzidenz Grotesk] mt-10 max-sm:text-3xl text-center text-shadow-md text-shadow-black'>In the map below you can visualize the location of each site:</h2>
       </div>
 
       {/* Interactive Map */}
