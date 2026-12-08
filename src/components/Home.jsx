@@ -11,11 +11,9 @@ import samu from '../assets/homeImages/samu.jpg';
 // Motion
 import { motion, AnimatePresence, easeIn } from 'motion/react';
 
-// Icons
-import { MdConstruction } from 'react-icons/md';
-import { BiWorld } from 'react-icons/bi';
-import { GiInauguration } from 'react-icons/gi';
-import { FaPeopleGroup } from 'react-icons/fa6';
+// Data
+import {cityNumbers} from './data/homeData.jsx';
+import {survivalTopics} from './data/homeData.jsx';
 
 const Home = () => {
   return (
@@ -52,79 +50,27 @@ const Home = () => {
 
         {/* The City in Numbers */}
         <div className="flex flex-wrap mt-10 mb-4 pl-2 items-center justify-center pb-20">
-          <motion.div
-            whileHover={{
-              scale: 1.07,
-              background: '#66798F',
-              color: '#0A141F',
-            }}
-            transition={{ type: 'spring', stiffness: 200, damping: 15 }}
-            className="flex flex-col items-center justify-center p-2 h-[300px] w-[200px] border-2 border-white rounded mr-4 mt-4 cursor-pointer duration-300 shadow-md shadow-black text-gray-200"
-          >
-            <MdConstruction className="text-5xl" />
-            <h2 className="text-center font-bold text-3xl pb-2 font-[Akzidenz Grotesk]">
-              1,000 Days
-            </h2>
-            <p className="text-center font-[Akzidenz Grotesk]">
-              It took around 1000 days to build the city from scrap during the
-              Kubitschek government.
-            </p>
-          </motion.div>
-
-          <motion.div
-            whileHover={{
-              scale: 1.07,
-              background: '#66798F',
-              color: '#0A141F',
-            }}
-            transition={{ type: 'spring', stiffness: 200, damping: 15 }}
-            className="flex flex-col items-center justify-center p-2 h-[300px] w-[200px] border-2 border-white rounded mr-4 mt-4 cursor-pointer duration-300 shadow-md shadow-black text-gray-200"
-          >
-            <GiInauguration className="text-5xl" />
-            <h2 className="text-center font-bold text-3xl pb-2 font-[Akzidenz Grotesk]">
-              1960
-            </h2>
-            <p className="text-center font-[Akzidenz Grotesk]">
-              Brasília was inaugurated on 21st May 1960, making it one of the
-              younger capitals in the world.
-            </p>
-          </motion.div>
-
-          <motion.div
-            whileHover={{
-              scale: 1.07,
-              background: '#66798F',
-              color: '#0A141F',
-            }}
-            transition={{ type: 'spring', stiffness: 200, damping: 15 }}
-            className="flex flex-col items-center justify-center p-2 h-[300px] w-[200px] border-2 border-white rounded mr-4 mt-4 cursor-pointer duration-300 shadow-md shadow-black text-gray-200"
-          >
-            <BiWorld className="text-5xl" />
-            <h2 className="text-center font-bold text-3xl pb-2 font-[Akzidenz Grotesk]">
-              1987
-            </h2>
-            <p className="text-center font-[Akzidenz Grotesk]">
-              That's the year it became a UNESCO World Heritage Site.
-            </p>
-          </motion.div>
-
-          <motion.div
-            whileHover={{
-              scale: 1.07,
-              background: '#66798F',
-              color: '#0A141F',
-            }}
-            transition={{ type: 'spring', stiffness: 200, damping: 15 }}
-            className="flex flex-col items-center justify-center p-2 h-[300px] w-[200px] border-2 border-white rounded mr-4 mt-4 cursor-pointer duration-300 shadow-md shadow-black text-gray-200"
-          >
-            <FaPeopleGroup className="text-5xl" />
-            <h2 className="text-center font-bold text-3xl pb-2 font-[Akzidenz Grotesk]">
-              3 million inhabitants
-            </h2>
-            <p className="text-center font-[Akzidenz Grotesk]">
-              Just recently the city reached 3 million inhabitants.
-            </p>
-          </motion.div>
+          {cityNumbers.map((item) => (
+            
+            <motion.div
+              whileHover={{
+                scale: 1.07,
+                background: '#66798F',
+                color: '#0A141F',
+              }}
+              transition={{ type: 'spring', stiffness: 200, damping: 15 }}
+              className="flex flex-col items-center justify-center p-2 h-[300px] w-[200px] border-2 border-white rounded mr-4 mt-4 cursor-pointer duration-300 shadow-md shadow-black text-gray-200"
+            >
+              {item.icon}
+              <h2 className="text-center font-bold text-3xl pb-2 font-[Akzidenz Grotesk]">
+                {item.title}
+              </h2>
+              <p className="text-center font-[Akzidenz Grotesk]">
+                {item.description}
+              </p>
+            </motion.div>
+          ))}
+          
         </div>
 
         {/* Get to know the map */}
@@ -163,161 +109,28 @@ const Home = () => {
           </h2>
 
           <div className="h-full w-[90%] flex items-stretch justify-center rounded-xl overflow-hidden pb-20">
-            {/* First Topic */}
-            <motion.div
-              initial="rest"
-              whileHover="hover"
-              className="group relative h-[100%] w-[15%] rounded-xl mr-1.5 hover:w-[70%] transition-all duration-300 cursor-pointer overflow-hidden bg-center flex flex-col p-5 justify-end"
-              style={{ backgroundImage: `url(${map2})` }}
-            >
-              <div className="pointer-events-none absolute h-full w-full inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-              <motion.p
-                variants={{
-                  rest: { opacity: 0, y: -20 },
-                  hover: { opacity: 1, y: 0 },
-                }}
-                transition={{ duration: 0.8, ease: 'easeOut' }}
-                className="text-white font-bold relative z-10"
-              >
-                Forget street names in the Plano Piloto. Brasília uses a logical
-                grid of codes—like SQS 308 Bloco B or CLS 405. SQS and SQN stand
-                for Superquadra Sul/Norte (residential superblocks), CLS/CLN are
-                Comércio Local (neighborhood shops, bakeries, and bars), and
-                Bloco is the specific building. Once you crack the code, finding
-                your way around becomes surprisingly intuitive.
-              </motion.p>
-            </motion.div>
 
-            {/* Second Topic */}
+            {survivalTopics.map((item) => (
             <motion.div
-              initial="rest"
-              whileHover="hover"
-              className="group relative h-[100%] w-[15%] rounded-xl mr-1.5 hover:w-[70%] transition-all duration-300 cursor-pointer overflow-hidden bg-center flex flex-col p-5 justify-end"
-              style={{ backgroundImage: `url(${climate})` }}
+            initial="rest"
+            whileHover="hover"
+            className="group relative h-[100%] w-[15%] rounded-xl mr-1.5 hover:w-[70%] transition-all duration-300 cursor-pointer overflow-hidden bg-center flex flex-col p-5 justify-end"
+            style={{ backgroundImage: `url(${item.image})` }}
+          >
+            <div className="pointer-events-none absolute h-full w-full inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+            <motion.p
+              variants={{
+                rest: { opacity: 0, y: -20 },
+                hover: { opacity: 1, y: 0 },
+              }}
+              transition={{ duration: 0.8, ease: 'easeOut' }}
+              className="text-white font-bold relative z-10"
             >
-              <div className="pointer-events-none absolute h-full w-full inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-              <motion.p
-                variants={{
-                  rest: { opacity: 0, y: -20 },
-                  hover: { opacity: 1, y: 0 },
-                }}
-                transition={{ duration: 0.8, ease: 'easeOut' }}
-                className="text-white font-bold relative z-10"
-              >
-                Between May and September, Brasília’s dry season pushes air
-                humidity down—often below 20%—under intense high-altitude sun.
-                Carry a reusable water bottle everywhere, keep lip balm and
-                saline spray handy, and wear sunscreen year-round. When the
-                rainy season hits from October to April, expect sudden, heavy
-                downpours that clear up just as fast.
-              </motion.p>
-            </motion.div>
+              {item.description}
+            </motion.p>
+          </motion.div>              
+            ))}
 
-            {/* Third Topic */}
-            <motion.div
-              initial="rest"
-              whileHover="hover"
-              className="group relative h-[100%] w-[15%] rounded-xl mr-1.5 hover:w-[70%] transition-all duration-300 cursor-pointer overflow-hidden bg-center flex flex-col p-5 justify-end"
-              style={{ backgroundImage: `url(${car})` }}
-            >
-              <div className="pointer-events-none absolute h-full w-full inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-              <motion.p
-                variants={{
-                  rest: { opacity: 0, y: -20 },
-                  hover: { opacity: 1, y: 0 },
-                }}
-                transition={{ duration: 0.8, ease: 'easeOut' }}
-                className="text-white font-bold relative z-10"
-              >
-                Designed around the automobile, Brasília has wide avenues,
-                tesourinhas (cloverleaf underpasses), and distances that look
-                shorter on a map than they feel on foot. Ride-hailing apps like
-                Uber and 99 are essential, alongside the metro for key
-                corridors. One golden rule for pedestrians: drivers in Brasília
-                actually stop at crosswalks—just extend your hand clearly before
-                stepping off the curb.
-              </motion.p>
-            </motion.div>
-
-            {/* Fourth Topic */}
-            <motion.div
-              initial="rest"
-              whileHover="hover"
-              className="group relative h-[100%] w-[15%] rounded-xl mr-1.5 hover:w-[70%] transition-all duration-300 cursor-pointer overflow-hidden bg-center flex flex-col p-5 justify-end"
-              style={{ backgroundImage: `url(${pix})` }}
-            >
-              <div className="pointer-events-none absolute h-full w-full inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-              <motion.p
-                variants={{
-                  rest: { opacity: 0, y: -20 },
-                  hover: { opacity: 1, y: 0 },
-                }}
-                transition={{ duration: 0.8, ease: 'easeOut' }}
-                className="text-white font-bold relative z-10"
-              >
-                Card payments via tap, Apple Pay, and Google Pay work almost
-                everywhere, from supermarkets to street stalls. Locals rely
-                heavily on Pix for instant transfers, though tourists without a
-                Brazilian bank account can get by smoothly with international
-                credit/debit cards and a small amount of cash as backup. For
-                mobile data, check eSIM options ahead of arrival or bring a CPF
-                (Brazilian taxpayer ID) if you plan to buy a local SIM card and
-                activate certain services.
-              </motion.p>
-            </motion.div>
-
-            {/* Fifth Topic */}
-            <motion.div
-              initial="rest"
-              whileHover="hover"
-              whileTap="active"
-              className="group relative h-[100%] w-[15%] rounded-xl mr-1.5 min-md:hover:w-[40%] shrink-0 max-md:active:w-[70%] transition-all duration-300 cursor-pointer overflow-hidden bg-center flex flex-col p-5 max-sm:px-5 justify-end"
-              style={{ backgroundImage: `url(${greeting})` }}
-            >
-              <div className="pointer-events-none absolute h-full w-full inset-0 bg-black/60 opacity-0 group-hover:opacity-100 group-active:opacity-100 transition-opacity duration-300" />
-              <motion.p
-                variants={{
-                  rest: { opacity: 0, y: -20 },
-                  hover: { opacity: 1, y: 0 },
-                  active: { opacity: 1, y: 0 },
-                }}
-                transition={{ duration: 0.8, ease: 'easeOut' }}
-                className="w-[90%] text-white max-md:text-sm font-bold relative z-10 overflow-x-hidden overflow-y-auto w-full max-md:max-w-[220px]"
-              >
-                Culturally, Brasília is warm and polite: greeting people with a
-                friendly bom dia, boa tarde, or boa noite when entering
-                elevators, shops, or comércios locais goes a long way.
-              </motion.p>
-            </motion.div>
-
-            {/* Sixth Topic */}
-            <motion.div
-              initial="rest"
-              whileHover="hover"
-              whileTap="active"
-              className="group relative h-[100%] w-[15%] rounded-xl mr-1.5 min-md:hover:w-[40%] shrink-0 max-md:active:w-[70%] transition-all duration-300 cursor-pointer overflow-hidden bg-center flex flex-col p-5 max-md:px-5 justify-end items-center"
-              style={{ backgroundImage: `url(${samu})` }}
-            >
-              <div className="pointer-events-none absolute h-full w-full inset-0 bg-black/60 opacity-0 group-hover:opacity-100 group-active:opacity-100 transition-opacity duration-300" />
-              <motion.p
-                variants={{
-                  rest: { opacity: 0, y: -20 },
-                  hover: { opacity: 1, y: 0 },
-                  active: { opacity: 1, y: 0 },
-                }}
-                transition={{ duration: 0.8, ease: 'easeOut' }}
-                className="w-[90%] text-white max-md:text-sm font-bold relative z-10 overflow-x-hidden overflow-y-auto w-full max-sm:max-w-[250px]"
-              >
-                Save Brazil’s main emergency numbers before you need them: 190
-                for police, 192 for ambulance (SAMU), and 193 for firefighters.
-                Public urgent care centers (UPAs) under the SUS system provide
-                free emergency care to anyone in the country, including
-                foreigners, while private hospitals and clinics offer faster
-                non-emergency care if you have travel insurance. For consular
-                matters, the main diplomatic missions are concentrated in the
-                embassy sectors along the South and North wings.
-              </motion.p>
-            </motion.div>
           </div>
         </div>
       </div>

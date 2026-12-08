@@ -58,9 +58,10 @@ const Music = () => {
            <div id='opacity' className="absolute inset-0 bg-black/30 group-hover:bg-black/75 transition duration-500 z-1" />
  
            <h2 className='relative text-2xl p-10 z-0 text-shadow-lg text-shadow-[#222830] z-2'>{item.name}</h2>
+  
+           <div className='flex flex-col flex-wrap justify-center items-center opacity-0 group-hover:opacity-100 transition-all duration-500'>
            <p className='relative text-md mb-5 px-10 z-0 text-shadow-lg text-shadow-[#222830] z-2'>{item.bio}</p>
- 
-           <div className='flex flex-col flex-wrap justify-center items-center'>
+
              <div className='flex flex-col justify-center items-center mx-4'>
                <h3 className='z-2 text-center text-sm mt-2'>{item.music1}</h3>
                <Player src={item.music1Audio}/>
@@ -90,7 +91,7 @@ const Music = () => {
           <div id='opacity' className="absolute inset-0 bg-black/30 group-hover:bg-black/75 transition duration-500 z-1" />
 
           <h2 className='relative text-2xl p-10 z-0 text-shadow-lg text-shadow-[#222830] z-2'>{item.name}</h2>
-          <p className='relative text-md mb-5 px-10 z-0 text-shadow-lg text-shadow-[#222830] z-2'>{item.description}</p>
+          <p className='relative text-md mb-5 px-10 z-0 text-shadow-lg text-shadow-[#222830] z-2  opacity-0 group-hover:opacity-100 transition-all duration-500'>{item.description}</p>
 
             <div className='flex flex-col justify-center items-center mx-4'>
               <a href={item.mapUrl} target="_blank" className='cursor-pointer p-2 border rounded-full border-slate-200/50 bg-slate-100/50 hover:bg-[#465362] hover:border-slate-200 transition-all duration-300 w-[60px] h-[60px] mt-2 justify-center items-center flex z-2 mb-3'><SlLocationPin /></a>
