@@ -86,8 +86,8 @@ export default function TourSites() {
                         <h3 className="relative z-10 text-white font-bold pb-2">{item.nameEn}</h3>
                         <p className="text-sm z-10 text-white">{item.miniDescriptionEn}</p>
                         <div className='w-[100%] justify-center items-end text-white z-2 flex flex-row'>
-                          <a href={item.googleMapsUrl} target="_blank" className='cursor-pointer p-2 border rounded-full border-slate-200/50 bg-slate-100/50 hover:bg-[#465362] hover:border-slate-200 hover:w-[48px] hover:h-[48px] transition-all duration-300 w-[45px] h-[45px] mr-4 mt-7 justify-center items-center flex'><SlLocationPin /></a>
-                          <a href={item.website} target="_blank" className='cursor-pointer p-2 border rounded-full border-slate-200/50 bg-slate-100/50 hover:bg-[#465362] hover:border-slate-200 hover:w-[48px] hover:h-[48px] transition-all duration-300 w-[45px] h-[45px] mr-4 mt-7 justify-center items-center flex'><FaExternalLinkAlt/></a>
+                          <a href={item.googleMapsUrl} target="_blank" className='cursor-pointer p-2 border rounded-full border-slate-200/50 bg-slate-100/50 hover:bg-[#465362] hover:border-slate-200 hover:w-[48px] hover:h-[48px] transition-all duration-300 w-[45px] h-[45px] mx-2 mt-7 justify-center items-center flex'><SlLocationPin /></a>
+                          <a href={item.website} target="_blank" className='cursor-pointer p-2 border rounded-full border-slate-200/50 bg-slate-100/50 hover:bg-[#465362] hover:border-slate-200 hover:w-[48px] hover:h-[48px] transition-all duration-300 w-[45px] h-[45px] mx-2 mt-7 justify-center items-center flex'><FaExternalLinkAlt/></a>
                         </div>
                       </motion.div>
                     ))}
