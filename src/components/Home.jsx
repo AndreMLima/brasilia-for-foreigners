@@ -59,8 +59,8 @@ const Home = () => {
                 color: '#0A141F',
               }}
               transition={{ type: 'spring', stiffness: 200, damping: 15 }}
-              className="flex flex-col items-center justify-center p-2 h-[300px] w-[200px] border-2 border-white rounded mr-4 mt-4 cursor-pointer duration-300 shadow-md shadow-black text-gray-200"
-            >
+              className="flex flex-col items-center justify-center p-2 h-[300px] w-[200px] border-2 border-white rounded mr-4 mt-4 duration-300 shadow-md shadow-black text-gray-200"
+            > 
               {item.icon}
               <h2 className="text-center font-bold text-3xl pb-2 font-[Akzidenz Grotesk]">
                 {item.title}
@@ -83,7 +83,7 @@ const Home = () => {
           <div className="flex flex-wrap items-center justify-center pb-10">
             <img src={map} alt="" />
 
-            <div className="items-center justify-center h-full w-[300px] border-white border-2 rounded-xl shadow-lg shadow-black cursor-pointer">
+            <div className="items-center justify-center h-full w-[300px] border-white border-2 rounded-xl shadow-lg shadow-black">
               <p className="text-center font-bold text-2xl px-3 py-4 font-[Akzidenz Grotesk]">
                 Structured around two main axes by Lúcio Costa, the Plano Piloto
                 is split into{' '}
@@ -114,7 +114,7 @@ const Home = () => {
             <motion.div
             initial="rest"
             whileHover="hover"
-            className="group relative h-[100%] w-[15%] rounded-xl mr-1.5 hover:w-[70%] transition-all duration-300 cursor-pointer overflow-hidden bg-center flex flex-col p-5 justify-end"
+            className="group relative h-[100%] w-[15%] rounded-xl mr-1.5 hover:w-[70%] transition-all duration-300 overflow-hidden bg-center flex flex-col p-5 justify-end"
             style={{ backgroundImage: `url(${item.image})` }}
           >
             <div className="pointer-events-none absolute h-full w-full inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
