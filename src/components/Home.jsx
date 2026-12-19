@@ -136,31 +136,24 @@ const Home = () => {
 
 
         {/* Survival Guide Mobile */}
-        <div className="h-[100vh] w-full flex flex-col justify-center items-center bg-black min-sm:hidden max-sm:flex">
+        <div className="h-[100vh] w-full flex flex-col items-center bg-[#19314D] min-sm:hidden max-sm:flex">
           <h2 className="text-4xl font-bold text-white pt-10 text-shadow-md text-shadow-black pb-8">
             Survival Guide
           </h2>
 
-          <div className="h-full w-[90%] flex justify-center rounded-xl overflow-hidden pb-20">
+          <div className="h-full w-[95%] flex rounded-xl overflow-hidden pb-20 overflow-x-auto snap-x snap-mandatory scroll-smooth md:overflow-visible">
 
             {survivalTopics.map((item) => (
             <motion.div
             initial="rest"
             whileHover="hover"
-            className="group relative h-[100%] w-[30%] rounded-xl mr-1.5 hover:w-[70%] transition-all duration-300 overflow-hidden bg-center flex flex-col p-5 justify-end"
+            className="relative flex h-[100%] w-[90%] rounded-xl mr-1.5 shrink-0 bg-center p-5 items-end snap-center"
             style={{ backgroundImage: `url(${item.image})` }}
           >
-            <div className="pointer-events-none absolute h-full w-full inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-            <motion.p
-              variants={{
-                rest: { opacity: 0, y: -20 },
-                hover: { opacity: 1, y: 0 },
-              }}
-              transition={{ duration: 0.8, ease: 'easeOut' }}
-              className="text-white font-bold relative z-10"
-            >
+            <div className="pointer-events-none absolute h-full w-full inset-0 bg-black/60 rounded-xl overflow-hidden" />
+            <p className="text-white font-bold relative z-10">
               {item.description}
-            </motion.p>
+            </p>
           </motion.div>              
             ))}
 
