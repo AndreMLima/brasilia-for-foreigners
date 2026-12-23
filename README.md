@@ -20,8 +20,4 @@ This project was built using the React ecosystem extensions to create interactiv
 * **Animations:** [Motion](https://motion.dev/) for smooth UI transitions and interactive micro-animations.
 * **Interactive Maps:** [Leaflet](https://leafletjs.com/) & [React-Leaflet](https://react-leaflet.js.org/) to power custom markers and spatial exploration of touristic spots and metro stations.
 * **Audio Playback:** [React H5 Audio Player](https://github.com/lhz516/react-h5-audio-player) (alongside web audio utilities) to demonstrate interactive media controls in the *Local's Music* section.
-
-1. **Clone the repository**
-   ```bash
-   git clone [https://github.com/your-username/brasilia-for-foreigners.git](https://github.com/your-username/brasilia-for-foreigners.git)
-   cd brasilia-for-foreigners
+* **Deployment:** [Render] to build and deploy website.
